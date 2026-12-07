@@ -5,6 +5,7 @@
 //  Created by Paul Wong on 3/19/22.
 //
 
+#if canImport(UIKit)
 import Foundation
 import UIKit
 
@@ -29,3 +30,4 @@ public struct ImageDownloader {
     }
   }
 }
+#endif
