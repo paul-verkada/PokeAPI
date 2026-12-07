@@ -6,7 +6,13 @@
 //
 
 import Foundation
+#if canImport(UIKit)
 import UIKit
+public typealias PlatformImage = UIImage
+#elseif canImport(AppKit)
+import AppKit
+public typealias PlatformImage = NSImage
+#endif
 
 public enum ImageError: Error {
   case requestFailed(Error)
@@ -14,10 +20,10 @@ public enum ImageError: Error {
 }
 
 public struct ImageDownloader {
-  static public func getImage(withURL url: URL) async throws(ImageError) -> UIImage {
+  static public func getImage(withURL url: URL) async throws(ImageError) -> PlatformImage {
     do {
       let (data, _) = try await URLSession.shared.data(from: url)
-      if let image = UIImage(data: data) {
+      if let image = PlatformImage(data: data) {
         return image
       } else {
         throw ImageError.imageParsingFailed

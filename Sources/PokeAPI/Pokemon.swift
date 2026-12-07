@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Pokemon: Decodable {
+public struct Pokemon: Decodable, Sendable {
   public let id: Int
   public let name: String
   public let order: Int
