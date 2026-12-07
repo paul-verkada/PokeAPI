@@ -4,6 +4,6 @@ import XCTest
 final class PokeAPITests: XCTestCase {
     func testExample() async throws {
       let pokemons = try await PokeAPI.listPokemon()
-      XCTAssertFalse(pokemons.isEmpty)
+      XCTAssertEqual(pokemons.map(\.id), Array(1...20))
     }
 }

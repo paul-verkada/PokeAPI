@@ -29,27 +29,24 @@ struct PokemonService {
       let (data, _) = try await URLSession.shared.data(from: url)
       let listPokemonResponse = try JSONDecoder().decode(ListPokemonResponse.self, from: data)
       
-      return await withTaskGroup(of: Pokemon?.self) { group in
-        listPokemonResponse.results.forEach { pokemonResponse in
+      // Tag each fetch with its position so results keep the list endpoint's order.
+      return await withTaskGroup(of: (Int, Pokemon?).self) { group in
+        for (index, pokemonResponse) in listPokemonResponse.results.enumerated() {
           group.addTask {
             do {
-              let pokemon = try await PokemonService.getPokemon(url: pokemonResponse.url)
-              return pokemon
+              return (index, try await PokemonService.getPokemon(url: pokemonResponse.url))
             } catch {
               print(error)
-              return nil
+              return (index, nil)
             }
           }
         }
         
-        var pokemons = [Pokemon]()
-        for await pokemon in group {
-          if let pokemon {
-            pokemons.append(pokemon)
-          }
+        var pokemons = [Pokemon?](repeating: nil, count: listPokemonResponse.results.count)
+        for await (index, pokemon) in group {
+          pokemons[index] = pokemon
         }
-        return pokemons
-        
+        return pokemons.compactMap { $0 }
       }
     } catch let error as DecodingError {
       throw .jsonParsingFailed(error)
