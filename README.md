@@ -24,11 +24,3 @@ do {
   print(error)
 }
 ```
-
-Showing a sprite in SwiftUI
-```swift
-import PokeAPI
-import SwiftUI
-
-AsyncImage(url: pokemon.sprites.frontDefault)
-```
