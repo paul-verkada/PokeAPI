@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct PokemonSprites: Decodable {
+public struct PokemonSprites: Decodable, Sendable {
   public let frontDefault: URL
   public let frontShiny: URL
   public let backDefault: URL
