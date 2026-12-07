@@ -25,14 +25,10 @@ do {
 }
 ```
 
-[Optional] ImageDownloader example
+Showing a sprite in SwiftUI
 ```swift
 import PokeAPI
+import SwiftUI
 
-do {
-  let image = try await ImageDownloader.getImage(withURL: url)
-  let imageView = UIImageView(image: image)
-} catch {
-  print(error)
-}
+AsyncImage(url: pokemon.sprites.frontDefault)
 ```
