@@ -24,3 +24,14 @@ do {
   print(error)
 }
 ```
+
+[Optional] ImageDownloader example (returns `UIImage`, or `NSImage` on macOS)
+```swift
+import PokeAPI
+
+do {
+  let image = try await ImageDownloader.getImage(withURL: pokemon.sprites.frontDefault)
+} catch {
+  print(error)
+}
+```
